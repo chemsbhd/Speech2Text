@@ -4,7 +4,7 @@ Projet étudiant de transcription de conversations en français avec séparation
 
 L'application permet d'importer un fichier audio, de choisir le nombre de speakers ou de laisser la détection automatique, puis de récupérer une transcription structurée au format texte ou JSON.
 
-> Capture d'écran à ajouter plus tard : `docs/screenshot.png`
+![Capture d'écran de l'application](docs/screenshot.png)
 
 ## Fonctionnalités
 
@@ -88,12 +88,6 @@ conversation-transcriber/
 - Pour le GPU NVIDIA : une carte NVIDIA compatible, les pilotes NVIDIA et le NVIDIA Container Toolkit.
 
 Le premier lancement peut être long, car les modèles sont téléchargés dans le cache Hugging Face.
-
-### Note pour AMD Radeon RX 9070 XT
-
-La Radeon RX 9070 XT utilise ROCm, pas CUDA. D'après la documentation AMD actuelle, elle est listée comme GPU Radeon supporté par ROCm avec l'architecture RDNA4 et la cible `gfx1201`.
-
-Pour profiter du GPU avec Docker, le chemin le plus réaliste est un hôte Linux avec ROCm configuré. Sous Windows avec Docker Desktop, l'accès direct à un GPU AMD dans un conteneur Linux est plus limité : le projet peut toujours tourner en CPU, mais l'accélération GPU AMD demandera généralement Linux natif ou un environnement ROCm compatible.
 
 ## Configuration
 
@@ -226,25 +220,15 @@ Tests couverts :
 - Diarisation : [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1), licence CC-BY-4.0 indiquée sur la model card.
 - PyTorch CUDA : installation CUDA 12.8 documentée sur [pytorch.org](https://pytorch.org/get-started/previous-versions/).
 - PyTorch ROCm : installation ROCm documentée par [AMD ROCm](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/3rd-party/pytorch-install.html).
-- Support RX 9070 XT : table des GPU supportés dans la documentation [ROCm Linux system requirements](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html).
+- Table des GPU supportés dans la documentation [ROCm Linux system requirements](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html).
 
 Avant publication, il est conseillé de relire les model cards pour vérifier les conditions d'utilisation les plus récentes.
 
 ## Limites connues
 
 - La transcription peut contenir des erreurs, surtout avec du bruit ou des accents marqués.
-- La séparation des speakers peut se tromper lorsque les voix sont proches.
+- La séparation des speakers peut se tromper lorsque les voix se ressemblent.
 - Les passages où plusieurs personnes parlent en même temps restent difficiles.
 - Un GPU est fortement recommandé pour de bonnes performances.
 - Sur AMD Radeon, l'accélération dépend de ROCm et fonctionne surtout dans un environnement Linux compatible.
 - Le premier lancement télécharge des modèles volumineux.
-- Le projet ne doit pas être présenté comme une application médicale.
-
-## Avant le push GitHub
-
-1. Vérifier que `.env` n'est pas suivi par Git.
-2. Ajouter une capture d'écran dans le README.
-3. Tester une transcription réelle avec un petit fichier audio.
-4. Si la machine utilise une RX 9070 XT, tester le mode `compose.amd.yaml` sur Linux ROCm.
-5. Relire les licences et conditions d'accès des modèles.
-6. Faire un commit clair avec les fichiers du projet.
