@@ -1,0 +1,270 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1d232b;
+  --muted: #667085;
+  --border: #d8dde6;
+  --accent: #126e82;
+  --accent-dark: #0d5361;
+  --danger: #b42318;
+  --speaker-0: #126e82;
+  --speaker-1: #8a4baf;
+  --speaker-2: #b65f22;
+  --speaker-3: #2d7a46;
+  --speaker-4: #8c5a17;
+  --speaker-5: #3454a4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.tool {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 360px 1fr;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.file-picker {
+  display: grid;
+  min-height: 116px;
+  place-items: center;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+}
+
+.file-picker:hover {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.file-picker input {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  pointer-events: none;
+}
+
+audio {
+  width: 100%;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  padding: 0 12px;
+}
+
+.status {
+  min-height: 24px;
+  color: var(--muted);
+  margin: 14px 0 0;
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.results {
+  min-height: 420px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.results-header p {
+  color: var(--muted);
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.actions button {
+  background: #e8eef2;
+  color: var(--text);
+}
+
+.actions button:hover:not(:disabled) {
+  background: #d7e2e8;
+}
+
+.segments {
+  display: grid;
+  gap: 12px;
+}
+
+.segment {
+  border-left: 5px solid var(--speaker-color);
+  background: #fbfcfd;
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.segment-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.speaker {
+  color: var(--speaker-color);
+  font-weight: 800;
+}
+
+.speaker-select {
+  width: auto;
+  min-height: 28px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--speaker-color);
+  cursor: pointer;
+  padding: 0 22px 0 0;
+}
+
+.speaker-select:hover,
+.speaker-select:focus {
+  border-color: var(--border);
+  background: #fff;
+  padding-left: 6px;
+}
+
+.segment p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 860px) {
+  .page {
+    width: min(100% - 24px, 680px);
+    padding: 24px 0;
+  }
+
+  .tool {
+    grid-template-columns: 1fr;
+  }
+
+  .results-header {
+    flex-direction: column;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+}

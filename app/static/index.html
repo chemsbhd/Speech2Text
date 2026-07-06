@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transcription de conversation</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Speech2Text by Chemsedine</p>
+        <h1>Transcription de conversation</h1>
+        <p>
+          Importez un fichier audio en français, choisissez le nombre de locuteurs si vous le
+          connaissez, puis récupérez une transcription structurée.
+        </p>
+      </section>
+
+      <section class="tool" aria-labelledby="form-title">
+        <div class="panel">
+          <h2 id="form-title">Fichier audio</h2>
+          <form id="transcribe-form">
+            <label class="file-picker" for="audio-file">
+              <span id="file-label">Sélectionner un fichier WAV, M4A, MP3, OGG ou WEBM</span>
+              <input
+                id="audio-file"
+                name="file"
+                type="file"
+                accept=".wav,.m4a,.mp3,.ogg,.webm,audio/*"
+                required
+              />
+            </label>
+
+            <audio id="audio-preview" controls hidden></audio>
+
+            <label class="field" for="num-speakers">
+              <span>Nombre de speakers</span>
+              <select id="num-speakers" name="num_speakers">
+                <option value="" selected>Détection automatique</option>
+                <option value="1">1 speaker</option>
+                <option value="2">2 speakers</option>
+                <option value="3">3 speakers</option>
+                <option value="4">4 speakers</option>
+                <option value="5">5 speakers</option>
+                <option value="6">6 speakers</option>
+              </select>
+            </label>
+
+            <button id="submit-button" type="submit">Transcrire</button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="panel results">
+          <div class="results-header">
+            <div>
+              <h2>Conversation</h2>
+              <p id="result-meta">Aucune transcription lancée.</p>
+            </div>
+            <div class="actions">
+              <button id="copy-button" type="button" disabled>Copier</button>
+              <button id="txt-button" type="button" disabled>TXT</button>
+              <button id="json-button" type="button" disabled>JSON</button>
+            </div>
+          </div>
+          <div id="segments" class="segments" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
