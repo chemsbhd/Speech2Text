@@ -1,6 +1,5 @@
-# Conversation Transcriber
-
-Projet étudiant de transcription de conversations en français avec séparation des locuteurs.
+# Speech2Text
+Projet personnel de transcription de conversations en français avec séparation des locuteurs.
 
 L'application permet d'importer un fichier audio, de choisir le nombre de speakers ou de laisser la détection automatique, puis de récupérer une transcription structurée au format texte ou JSON.
 
