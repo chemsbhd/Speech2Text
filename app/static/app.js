@@ -69,7 +69,7 @@ function renderSegments(result) {
   segmentsContainer.innerHTML = "";
   const options = speakerOptions(result);
 
-  result.segments.forEach((segment, index) => {
+  result.segments.forEach((segment) => {
     const item = document.createElement("article");
     item.className = "segment";
     item.style.setProperty("--speaker-color", speakerColor(segment.speaker));
